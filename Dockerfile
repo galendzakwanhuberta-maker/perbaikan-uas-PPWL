@@ -15,7 +15,9 @@ RUN mkdir -p storage/framework/cache storage/framework/sessions \
         storage/framework/views bootstrap/cache storage/app/private \
     && composer dump-autoload --no-dev --classmap-authoritative \
     && ln -sfn /app/storage/app/public /app/public/storage
-
+RUN mkdir -p storage/app/public/cars storage/app/public/galeri \
+    && cp database/seeders/images/*.jpg storage/app/public/cars/ \
+    && mv storage/app/public/cars/*-[23].jpg storage/app/public/galeri/
 # 3) Image akhir yang dijalankan Vercel
 FROM base AS runtime
 COPY --from=dependencies --chown=www-data:www-data /app /app
